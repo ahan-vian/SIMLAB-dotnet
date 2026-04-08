@@ -1,0 +1,77 @@
+@model IEnumerable<PeminjamanLab.Models.Item>
+
+@{
+    ViewData["Title"] = "Kelola Alat Laboratorium";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary"><i class="bi bi-tools"></i> Inventaris Laboratorium</h2>
+        <a asp-action="Create" class="btn btn-success shadow-sm">
+            <i class="bi bi-plus-circle"></i> Tambah Alat Baru
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped align-middle mb-0">
+                    <thead class="bg-dark text-white">
+                        <tr>
+                            <th class="ps-4">Nama Alat</th>
+                            <th>Deskripsi Spesifikasi</th>
+                            <th class="text-center">Total Stok</th>
+                            <th class="text-center">Status (Tersedia)</th>
+                            <th class="text-center pe-4">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model) {
+                            <tr>
+                                <td class="ps-4 fw-semibold">@item.Name</td>
+                                <td class="text-muted small" style="max-width: 250px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
+                                    @item.Description
+                                </td>
+                                <td class="text-center">@item.TotalStock</td>
+                                <td class="text-center">
+                                    @if (item.AvailableStock == 0)
+                                    {
+                                        <span class="badge bg-danger rounded-pill px-3">Habis Dipinjam</span>
+                                    }
+                                    else if (item.AvailableStock < 3)
+                                    {
+                                        <span class="badge bg-warning text-dark rounded-pill px-3">Sisa @item.AvailableStock</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success rounded-pill px-3">@item.AvailableStock Tersedia</span>
+                                    }
+                                </td>
+                                <td class="text-center pe-4">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" title="Edit">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info" title="Detail">
+                                            <i class="bi bi-info-circle"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" title="Hapus">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-box-seam display-4"></i>
+                    <p class="mt-3">Belum ada alat yang terdaftar di sistem.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

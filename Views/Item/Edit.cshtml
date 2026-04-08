@@ -1,0 +1,43 @@
+@model PeminjamanLab.Models.Item
+
+@{ ViewData["Title"] = "Edit Alat"; }
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Edit Data Alat</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-bold"></label>
+                            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col">
+                                <label asp-for="TotalStock" class="form-label fw-bold">Total Stok</label>
+                                <input asp-for="TotalStock" class="form-control" type="number" />
+                            </div>
+                            <div class="col">
+                                <label asp-for="AvailableStock" class="form-label fw-bold">Tersedia</label>
+                                <input asp-for="AvailableStock" class="form-control" type="number" />
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Kembali</a>
+                            <button type="submit" class="btn btn-primary px-4">Simpan Perubahan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

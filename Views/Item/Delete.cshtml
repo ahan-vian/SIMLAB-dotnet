@@ -1,0 +1,15 @@
+@model PeminjamanLab.Models.Item
+@{ ViewData["Title"] = "Hapus Alat"; }
+
+<div class="container mt-4">
+    <div class="alert alert-danger shadow-sm border-0 rounded-3">
+        <h4 class="alert-heading fw-bold"><i class="bi bi-exclamation-triangle"></i> Konfirmasi Hapus</h4>
+        <p>Yakin ingin menghapus alat <strong>@Model.Name</strong>? Tindakan ini tidak dapat dibatalkan.</p>
+        <hr>
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger px-4">Ya, Hapus</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Batal</a>
+        </form>
+    </div>
+</div>

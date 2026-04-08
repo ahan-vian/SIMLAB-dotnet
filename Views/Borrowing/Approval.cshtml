@@ -1,0 +1,126 @@
+@model IEnumerable<PeminjamanLab.Models.Borrowing>
+
+@{
+    ViewData["Title"] = "Persetujuan Peminjaman";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold text-primary mb-4"><i class="bi bi-check2-square"></i> Manajemen Peminjaman</h2>
+
+    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Mahasiswa</th>
+                            <th>Alat (Tujuan)</th>
+                            <th>Tanggal Pinjam</th>
+                            <th>Status</th>
+                            <th class="text-center pe-4">Aksi Admin</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <i class="bi bi-inbox display-4 d-block mb-3"></i>
+                                    Belum ada data pengajuan peminjaman saat ini.
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="fw-bold text-dark">@item.User.FullName</div>
+                                        <div class="small text-muted">@item.User.Email</div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-semibold">@item.Item.Name</div>
+                                        <div class="small text-muted" style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                            @item.Purpose
+                                        </div>
+                                    </td>
+                                    <td>@item.BorrowDate.ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        @if (item.Status == PeminjamanLab.Enums.BorrowingStatus.PendingStatus)
+                                        {
+                                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2">Menunggu</span>
+                                        }
+                                        else if (item.Status == PeminjamanLab.Enums.BorrowingStatus.ApprovedStatus)
+                                        {
+                                            <span class="badge bg-primary rounded-pill px-3 py-2">Sedang Dipinjam</span>
+                                        }
+                                        else if (item.Status == PeminjamanLab.Enums.BorrowingStatus.ReturnedStatus)
+                                        {
+                                            <span class="badge bg-success rounded-pill px-3 py-2">Selesai</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger rounded-pill px-3 py-2">Ditolak</span>
+                                        }
+                                    </td>
+                                    <td class="text-center pe-4">
+                                        @if (item.Status == PeminjamanLab.Enums.BorrowingStatus.PendingStatus)
+                                        {
+                                            <form asp-action="Approve" asp-route-id="@item.Id" method="post" class="d-inline">
+                                                <button type="submit" class="btn btn-sm btn-success shadow-sm mb-1"><i class="bi bi-check-lg"></i> Setujui</button>
+                                            </form>
+                                            <form asp-action="Reject" asp-route-id="@item.Id" method="post" class="d-inline">
+                                                <button type="submit" class="btn btn-sm btn-danger shadow-sm mb-1"><i class="bi bi-x-lg"></i> Tolak</button>
+                                            </form>
+                                        }
+                                        else if (item.Status == PeminjamanLab.Enums.BorrowingStatus.ApprovedStatus)
+                                        {
+                                            <button type="button" class="btn btn-sm btn-info text-white shadow-sm" data-bs-toggle="modal" data-bs-target="#returnModal-@item.Id">
+                                                <i class="bi bi-camera"></i> Konfirmasi Kembali
+                                            </button>
+
+                                            <div class="modal fade" id="returnModal-@item.Id" tabindex="-1" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <form asp-action="ConfirmReturn" asp-route-id="@item.Id" method="post" enctype="multipart/form-data">
+                                                        <div class="modal-content text-start">
+                                                            <div class="modal-header bg-info text-white">
+                                                                <h5 class="modal-title"><i class="bi bi-camera"></i> Bukti Pengembalian Alat</h5>
+                                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <div class="alert alert-light border shadow-sm">
+                                                                    <strong>Mahasiswa:</strong> @item.User.FullName <br />
+                                                                    <strong>Alat:</strong> @item.Item.Name
+                                                                </div>
+                                                                <div class="mb-3">
+                                                                    <label class="form-label fw-bold">Upload Foto Kondisi Alat</label>
+                                                                    <input type="file" name="photo" class="form-control" accept="image/*" required />
+                                                                    <div class="form-text text-muted">Pastikan alat dalam kondisi baik seperti semula.</div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="modal-footer d-flex justify-content-between">
+                                                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                                                                <button type="submit" class="btn btn-info text-white"><i class="bi bi-save"></i> Simpan & Kembalikan Stok</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        }
+                                        else if (item.Status == PeminjamanLab.Enums.BorrowingStatus.ReturnedStatus && !string.IsNullOrEmpty(item.ReturnPhotoPath))
+                                        {
+                                            <a href="~/uploads/@item.ReturnPhotoPath" target="_blank" class="btn btn-sm btn-outline-secondary">
+                                                <i class="bi bi-image"></i> Lihat Bukti
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

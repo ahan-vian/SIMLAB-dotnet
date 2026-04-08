@@ -1,0 +1,57 @@
+@model PeminjamanLab.Models.Item
+
+@{
+    ViewData["Title"] = "Tambah Alat Baru";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-plus-circle"></i> Tambah Alat Laboratorium Baru</h5>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <form asp-action="Create">
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold">Nama Alat</label>
+                            <input asp-for="Name" class="form-control" placeholder="Contoh: Osiloskop Digital, Multimeter, dsb." />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-bold">Deskripsi / Spesifikasi</label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Masukkan spesifikasi teknis alat..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="TotalStock" class="form-label fw-bold">Total Stok Fisik</label>
+                            <input asp-for="TotalStock" type="number" min="1" class="form-control" />
+                            <span asp-validation-for="TotalStock" class="text-danger small"></span>
+                            <div class="form-text text-muted">
+                                <i class="bi bi-info-circle"></i> Sistem akan otomatis menyamakan "Stok Tersedia" dengan "Total Stok" saat alat pertama kali disimpan.
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Kembali ke Daftar
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-save"></i> Simpan Alat
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Script ini untuk mengaktifkan validasi form tanpa perlu reload halaman *@
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
